@@ -22,7 +22,11 @@ DozNix/
 ├── .gitignore
 └── README.md
 ```
+## Live Project Website
+https://doznix.netlify.app
 
+## Developer Portfolio
+https://asadullah-robotics-eng-portfolio.netlify.app
 ## Features represented in this prototype
 
 - Six medication schedule slots stored by the firmware.
