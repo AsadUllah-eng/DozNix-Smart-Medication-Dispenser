@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doznix: Engineering Design Document</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<style>
+:root{--bg:#f5f6f4;--surface:#fff;--ink:#14181f;--muted:#566070;--line:#c9ced6;--accent:#c8321e;--sig:#1f5fbf;--ok:#1a7f4b;--warn:#a86a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101418;--surface:#171c22;--ink:#e8ecf1;--muted:#9aa6b4;--line:#2c343e;--accent:#ff6a52;--sig:#6aa8ff;--ok:#4cc38a;--warn:#f0b429;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101418;--surface:#171c22;--ink:#e8ecf1;--muted:#9aa6b4;--line:#2c343e;--accent:#ff6a52;--sig:#6aa8ff;--ok:#4cc38a;--warn:#f0b429;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1100px;margin:0 auto;gap:32px;padding:0 20px}
+nav{position:sticky;top:0;align-self:start;padding:24px 0;display:flex;flex-direction:column;gap:2px;font:13px "IBM Plex Mono",monospace}
+nav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-left:2px solid var(--line)}
+nav a:hover,nav a.on{color:var(--accent);border-color:var(--accent)}
+main{min-width:0;padding-bottom:80px}
+section{padding-top:48px}
+.eye{font:500 12px "IBM Plex Mono",monospace;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font-family:Archivo,sans-serif;font-stretch:80%;margin:4px 0 12px;line-height:1.1}
+h1{font-size:54px}h2{font-size:32px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.mut{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card,.box{background:var(--surface);border:1px solid var(--line);padding:16px}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase}
+button,input{font:inherit;color:var(--ink)}
+button{background:var(--surface);border:1px solid var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+button:hover,button.on{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+svg text{font:12px "IBM Plex Mono",monospace;fill:var(--ink)}
+svg .b{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+svg .l{stroke:var(--sig);stroke-width:1.5;fill:none}
+svg .p{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:5 3}
+pre{background:var(--surface);border:1px solid var(--line);padding:12px;overflow-x:auto;font:13px "IBM Plex Mono",monospace}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#c3{position:relative;height:420px;border:1px solid var(--line);background:#0e1620}
+#c3 canvas{display:block;width:100%;height:100%}
+.lab{position:absolute;color:#e8ecf1;font:11px "IBM Plex Mono",monospace;background:#0008;padding:1px 4px;pointer-events:none;transform:translate(-50%,-120%)}
+.scr{background:#0b1420;color:#d8f3ee;padding:16px;border:2px solid #2a3d52;font-family:"IBM Plex Mono",monospace;min-height:110px}
+.scr b{font-size:24px;color:#4de0c8}
+#log div{border-bottom:1px solid var(--line);padding:3px 0;font:13px "IBM Plex Mono",monospace}
+#bar{display:flex;height:22px;border:1px solid var(--line);margin-top:10px}
+@media (max-width:900px){.wrap{display:block}nav{flex-direction:row;overflow-x:auto;background:var(--bg);z-index:5;padding:8px 0;border-bottom:1px solid var(--line)}nav a{border-left:0;white-space:nowrap}h1{font-size:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav">
+<a href="#s1">01 Overview</a><a href="#s2">02 Design approach</a><a href="#s3">03 Architecture</a><a href="#s4">04 Block diagram</a><a href="#s5">05 Flowcharts</a><a href="#s6">06 Specs</a><a href="#s7">07 3D model</a><a href="#s8">08 Virtual demo</a><a href="#s9">09 Bill of materials</a>
+<button id="th" style="margin-top:8px">Theme</button>
+</nav>
+<main>
+<section id="s1"><div class="eye">01 · Overview</div>
+<h1>Doznix</h1><p class="mut" style="font-size:20px;margin-top:0">Smart Medication Dispensing and Caregiver Monitoring System</p>
+<div class="box mono">DOC NO: [TBD] · REV: [TBD] · DATE: [TBD]<br>PROGRAMME: Mechatronics engineering project · TEAM / SUPERVISOR: [TBD]</div>
+<p>Doznix is an ESP32-controlled carousel that releases one pre-portioned dose at the scheduled time, reminds the patient, and reports events to a caregiver dashboard. This document explains how the prototype is intended to work. It is not a business document, and the demo and 3D model are software only.</p>
+<div class="cards">
+<div class="card"><b>Dispense reliably</b><br><span class="mut">Move, confirm position, then release a dose.</span></div>
+<div class="card"><b>Work offline</b><br><span class="mut">DS3231 RTC schedules doses; events sync later.</span></div>
+<div class="card"><b>Report honestly</b><br><span class="mut">Dispensing, acknowledgement and collection are separate events.</span></div></div>
+<h3>Prototype and future scope</h3>
+<div class="scroll"><table><tr><th>Item</th><th>Prototype</th><th>Future (not implemented)</th></tr>
+<tr><td>Capacity</td><td>3–4 compartments, dummy tablets</td><td>Larger capacity</td></tr>
+<tr><td>Control</td><td>ESP32 with RTC scheduling</td><td>Battery backup</td></tr>
+<tr><td>Interface</td><td>Display, buzzer, LEDs, button</td><td>Urdu, voice, multiple profiles</td></tr>
+<tr><td>Monitoring</td><td>Basic caregiver dashboard</td><td>Advanced dashboard</td></tr></table></div></section>
+
+<section id="s2"><div class="eye">02 · Design approach</div><h2>Principles</h2>
+<div class="cards"><div class="card">A motor command never proves movement.</div><div class="card">Confirm carousel position before releasing a dose.</div><div class="card">Never re-dispense an uncollected dose.</div><div class="card">Keep scheduling alive without internet.</div></div>
+<p>Mechanical approach: a rotating carousel indexes one compartment over a gate, and the dose drops into a tray with a sensor. Geometry and dimensions are not finalized.</p>
+<h3>Corrections applied to the report</h3>
+<div class="scroll"><table><tr><th>Was</th><th>Now</th></tr><tr><td colspan="2" class="mut">No contradictions were supplied, so none are recorded here. Send the list and they will be added.</td></tr></table></div></section>
+
+<section id="s3"><div class="eye">03 · Architecture</div><h2>Layered architecture</h2>
+<div class="scroll"><svg id="svgA" viewBox="0 0 700 270" width="700" role="img" aria-label="Layered architecture"></svg></div>
+<div class="scroll"><table><tr><th>Link</th><th>Protocol</th></tr><tr><td>ESP32 ↔ DS3231</td><td>I²C (the DS3231 is an I²C device)</td></tr><tr><td>ESP32 ↔ sensors, button</td><td>Digital inputs (pins TBD)</td></tr><tr><td>ESP32 → motor, gate, buzzer, LEDs</td><td>Control signals via driver where needed (TBD)</td></tr><tr><td>ESP32 ↔ display</td><td>Display bus (TBD)</td></tr><tr><td>ESP32 ↔ cloud</td><td>Wi-Fi, web protocol TBD</td></tr></table></div></section>
+
+<section id="s4"><div class="eye">04 · Block diagram</div><h2>Signals and power</h2>
+<div class="scroll"><svg id="svgB" viewBox="0 0 760 360" width="760" role="img" aria-label="Block diagram with labelled buses"></svg></div>
+<p class="mut">Power is drawn separately (dashed red). The ESP32 does not power the motor directly; ratings are TBD.</p>
+<div class="scroll"><svg id="svgP" viewBox="0 0 700 110" width="700" role="img" aria-label="Power distribution"></svg></div></section>
+
+<section id="s5"><div class="eye">05 · Flowcharts</div><h2>Flows</h2>
+<div class="row" role="tablist" id="tabs"></div>
+<div class="scroll"><svg id="svgF" viewBox="0 0 700 520" width="700" role="img"></svg></div><p id="cap" class="mut"></p></section>
+
+<section id="s6"><div class="eye">06 · System design and specs</div><h2>Subsystems</h2>
+<div class="scroll"><table><tr><th>Component</th><th>Interface</th><th>Function</th><th>Operating rule</th></tr>
+<tr><td>ESP32</td><td>Wi-Fi, GPIO, I²C</td><td>Controller</td><td>Runs state machine; verifies every action</td></tr>
+<tr><td>DS3231</td><td>I²C</td><td>Offline time</td><td>Schedule source when offline</td></tr>
+<tr><td>Motor and driver</td><td>TBD</td><td>Rotate carousel</td><td>Move only when DOSE_DUE; timeout → FAULT</td></tr>
+<tr><td>Position sensor</td><td>Input TBD</td><td>Alignment</td><td>Gate opens only if aligned</td></tr>
+<tr><td>Gate</td><td>Control TBD</td><td>Release dose</td><td>Closes after detection or timeout</td></tr>
+<tr><td>Tray sensor</td><td>Input TBD</td><td>Dose presence</td><td>Proves presence, not ingestion</td></tr>
+<tr><td>Display, buzzer, LEDs</td><td>TBD</td><td>Patient feedback</td><td>Show state messages</td></tr>
+<tr><td>Button</td><td>Input TBD</td><td>Acknowledge</td><td>Logged separately</td></tr>
+<tr><td>Dashboard</td><td>Web TBD</td><td>Schedules, alerts, history</td><td>Receives synced events</td></tr></table></div>
+<h3>Command and event IDs (illustrative frame)</h3>
+<pre>{ "id":"EVT-0007", "type":"DISPENSED", "slot":2,
+  "time":"RTC timestamp", "synced":false }
+Commands: CMD-MOVE · CMD-GATE-OPEN · CMD-GATE-CLOSE
+Events:   DOSE_DUE · POSITION_OK · DISPENSED · ACK · COLLECTED · MISSED · FAULT</pre>
+<h3>Failure handling</h3>
+<div class="scroll"><table><tr><th>Failure</th><th>Response</th></tr><tr><td>Position not reached</td><td>Stop, FAULT, no gate opening</td></tr><tr><td>Dispense not detected</td><td>Close gate, FAULT, no auto retry</td></tr><tr><td>Not collected by deadline</td><td>MISSED, alert, no re-dispense</td></tr><tr><td>Power loss</td><td>Re-read RTC and log, re-check position</td></tr><tr><td>No internet</td><td>Store events, sync later</td></tr></table></div></section>
+
+<section id="s7"><div class="eye">07 · 3D model</div><h2>Conceptual carousel</h2>
+<div id="c3" aria-label="3D model"></div>
+<div class="row" id="ctl"></div>
+<p class="mut">Conceptual geometry. Not a verified manufactured design.</p></section>
+
+<section id="s8"><div class="eye">08 · Virtual demo</div><h2>Dose cycle simulation</h2>
+<p class="mono" style="color:var(--warn)">Software demonstration. It does not control any hardware.</p>
+<div class="scr"><b id="ds">IDLE</b><div id="dm">Next dose: waiting</div></div>
+<div class="row"><button id="b1">Start dose</button><button id="b2">Acknowledge</button><button id="b3">Collect</button><button id="b4">Missed</button><button id="b5">Toggle motor fault</button><button id="b6">Toggle sensor fault</button><button id="b7">Reset</button></div>
+<div class="mono mut" id="armed"></div><div id="log" class="box" style="max-height:220px;overflow:auto"></div></section>
+
+<section id="s9"><div class="eye">09 · Bill of materials</div><h2>Parts and local cost</h2>
+<p class="mut">No prices were supplied, so none are invented. Enter local prices in PKR and the total and split update.</p>
+<div class="scroll"><table id="bom"><tr><th>Part</th><th>Qty</th><th>Price (PKR)</th></tr></table></div>
+<p class="mono">Total: PKR <b id="tot">0</b></p><div id="bar" aria-label="Cost split"></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e}
+function box(s,x,y,w,h,t){el(s,'rect',{x,y,width:w,height:h,class:'b'});el(s,'text',{x:x+w/2,y:y+h/2+4,'text-anchor':'middle'},t)}
+function ln(s,x1,y1,x2,y2,t,c){el(s,'path',{d:`M${x1} ${y1}L${x2} ${y2}`,class:c||'l'});if(t)el(s,'text',{x:(x1+x2)/2+4,y:(y1+y2)/2-4},t)}
+(function(){const s=$('svgA');[['Caregiver dashboard',20],['Cloud database',80],['Wi-Fi link',140],['ESP32 firmware and RTC',200]].forEach(a=>box(s,150,a[1]-10+ (a[1]>100?0:0),400,44,a[0]));
+[ [32,'Cloud and caregiver'],[92,''] ];
+for(let y=34;y<190;y+=60)ln(s,350,y+44,350,y+60,'', 'l')})();
+(function(){const s=$('svgB');box(s,300,140,160,70,'ESP32');
+[[20,20,'DS3231 RTC','I²C',300,160],[20,140,'Display','bus TBD',300,175],[20,260,'Button','in',300,195],[580,20,'Motor + driver','ctrl TBD',460,155],[580,140,'Gate','ctrl TBD',460,175],[580,260,'Position sensor','in TBD',460,195],[300,290,'Tray sensor','in TBD',380,210],[300,20,'Buzzer, LEDs','out TBD',380,140]].forEach(a=>{box(s,a[0],a[1],150,44,a[2]);const ax=a[0]<300?a[0]+150:a[0]>300?a[0]:a[0]+75;const ay=a[1]<140?a[1]+44:a[1]>200?a[1]:a[1]+22;ln(s,ax,ay,a[4],a[5],a[3])});
+box(s,580,330,150,26,'Wi-Fi to cloud')})();
+(function(){const s=$('svgP');box(s,10,30,110,44,'Supply');box(s,200,5,150,36,'Controller rail');box(s,200,65,150,36,'Motor rail');box(s,440,5,150,36,'Sensors, interface');ln(s,120,45,200,23,'','p');ln(s,120,60,200,83,'','p');ln(s,350,23,440,23,'','p');el(s,'text',{x:440,y:90},'Common ground; values TBD')})();
+const F={Main:['Schedule time (RTC)|','DOSE_DUE: remind|','Send move command|command is not movement','Position aligned?|no: timeout, FAULT','Open gate|only after alignment','Dispense detected?|no: close gate, FAULT','Log DISPENSED|own event','Wait for collection|','Collected?|no at deadline: MISSED','Log COLLECTED, sync|'],Sync:['Event created with ID|','Store in local log|','Wi-Fi available?|no: keep stored','Upload batch|','Cloud acknowledged?|no: retry later','Mark synced|','Dashboard updated|'],Recovery:['Power restored|','Read RTC and log|','Cycle incomplete?|no: IDLE','Re-check position|','Position known?|no: FAULT','Resume safe state|never re-dispense','Log RECOVERY|']};
+const caps={Main:'Main dose flow: each step is confirmed before the next.',Sync:'Offline-first event synchronization.',Recovery:'Power interruption recovery.'};
+function flow(k){const s=$('svgF');s.innerHTML='';F[k].forEach((r,i)=>{const p=r.split('|');box(s,10,i*50+6,300,34,p[0]);if(p[1])el(s,'text',{x:330,y:i*50+28},p[1]);if(i)ln(s,160,i*50-10,160,i*50+6)});$('cap').textContent=caps[k];[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.textContent===k))}
+Object.keys(F).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>flow(k);$('tabs').appendChild(b)});flow('Main');
+$('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark'};
+// nav highlight
+const secs=[...document.querySelectorAll('section')],links=[...$('nav').querySelectorAll('a')];
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'}).observe&&secs.forEach(x=>0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});secs.forEach(x=>io.observe(x));
+// 3D
+(function(){const c=$('c3'),W=()=>c.clientWidth,H=()=>c.clientHeight;const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W(),H());c.appendChild(r.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,W()/H(),.1,100);const oc=new THREE.OrbitControls(cam,r.domElement);
+sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(5,8,5);sc.add(dl);
+const mats=[];const parts=[];
+function add(g,col,x,y,z,name,ex){const m=new THREE.MeshStandardMaterial({color:col});mats.push(m);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);sc.add(o);parts.push({o,y0:y,ex,name});return o}
+add(new THREE.CylinderGeometry(2.4,2.4,.2,40),0x3b5278,0,0,0,'Base',0);
+add(new THREE.CylinderGeometry(.5,.5,.8,20),0x888888,0,.5,0,'Motor',-1);
+const car=new THREE.Group();sc.add(car);
+const cm=new THREE.MeshStandardMaterial({color:0x2dd4bf});mats.push(cm);const disk=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,.5,40),cm);car.add(disk);
+for(let i=0;i<4;i++){const a=i*Math.PI/2,m=new THREE.MeshStandardMaterial({color:0x0e1620});mats.push(m);const h=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.55,20),m);h.position.set(Math.cos(a)*1.2,.02,Math.sin(a)*1.2);car.add(h)}
+car.position.y=1.2;parts.push({o:car,y0:1.2,ex:1.2,name:'Carousel'});
+add(new THREE.BoxGeometry(1.2,.12,.9),0xfbbf24,1.2,.8,0,'Gate',.8);
+add(new THREE.BoxGeometry(1.4,.3,1.1),0x22d3ee,1.2,.35,0,'Tray',-.6);
+add(new THREE.BoxGeometry(.2,.2,.2),0x4ade80,1.2,1.0,.8,'Position sensor',1.6);
+const labs=parts.map(p=>{const d=document.createElement('div');d.className='lab';d.textContent=p.name;c.appendChild(d);return d});
+let ex=0,exT=0,mode='Solid',showL=true,rot=0;
+const pre={Iso:[6,5,6],Front:[0,2,9],Side:[9,2,0],Back:[0,2,-9],Top:[0,10,.01]};
+cam.position.set(...pre.Iso);
+const ctl=$('ctl');function B(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;ctl.appendChild(b)}
+Object.keys(pre).forEach(k=>B(k,()=>cam.position.set(...pre[k])));
+B('Exploded',()=>exT=exT?0:1);
+B('Solid / X-ray / Wireframe',()=>{mode=mode==='Solid'?'X-ray':mode==='X-ray'?'Wireframe':'Solid';mats.forEach(m=>{m.wireframe=mode==='Wireframe';m.transparent=mode==='X-ray';m.opacity=mode==='X-ray'?.35:1})});
+B('Rotate carousel 90°',()=>rot+=Math.PI/2);B('Labels',()=>showL=!showL);
+function tick(){requestAnimationFrame(tick);ex+=(exT-ex)*.1;parts.forEach(p=>p.o.position.y=p.y0+ex*(p.ex-p.y0*0)*(p.ex===0?0:.9)*(p.name==='Carousel'?1:1));
+car.rotation.y+=(rot-car.rotation.y)*.08;oc.update();r.render(sc,cam);
+parts.forEach((p,i)=>{const v=p.o.position.clone().project(cam);labs[i].style.display=showL?'block':'none';labs[i].style.left=(v.x+1)/2*W()+'px';labs[i].style.top=(1-v.y)/2*H()+'px'})}
+tick();addEventListener('resize',()=>{r.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()})})();
+// demo
+const D={s:'IDLE',fm:0,fs:0,t:0};
+function lg(m){const d=document.createElement('div');d.textContent=m;$('log').prepend(d)}
+function ui(){$('ds').textContent=D.s;$('armed').textContent='Fault arming: motor '+(D.fm?'ON':'off')+', sensor '+(D.fs?'ON':'off');$('dm').textContent={DOSE_DUE:'Time for your dose',POSITIONING:'Please wait',DISPENSING:'Dispensing',WAITING_FOR_COLLECTION:'Please take your dose',COLLECTED:'Dose collected',MISSED:'Dose missed',FAULT:'Fault: caregiver alerted'}[D.s]||'Waiting for next dose'}
+function run(q,i){D.t=setTimeout(()=>{const x=q[i];if(x.f&&D[x.f]){D.s='FAULT';lg('FAULT: '+x.m);ui();return}D.s=x.s;lg(x.s+': '+x.m);ui();if(i+1<q.length)run(q,i+1)},900)}
+$('b1').onclick=()=>{if(D.s!=='IDLE')return;D.s='DOSE_DUE';lg('DOSE_DUE: scheduled (simulated)');ui();run([{s:'POSITIONING',m:'move command sent',f:'fm'},{s:'POSITION_CONFIRMED',m:'sensor aligned'},{s:'DISPENSING',m:'gate open',f:'fs'},{s:'DISPENSED',m:'dose detected, gate closed'},{s:'WAITING_FOR_COLLECTION',m:'reminders active'}],0)};
+$('b2').onclick=()=>lg('ACK: button pressed (separate from collection)');
+$('b3').onclick=()=>{if(D.s==='WAITING_FOR_COLLECTION'){D.s='COLLECTED';lg('COLLECTED: tray sensor reports removal');ui()}};
+$('b4').onclick=()=>{if(D.s==='WAITING_FOR_COLLECTION'){D.s='MISSED';lg('MISSED: deadline passed, no re-dispense');ui()}};
+$('b5').onclick=()=>{D.fm^=1;ui()};$('b6').onclick=()=>{D.fs^=1;ui()};
+$('b7').onclick=()=>{clearTimeout(D.t);D.s='IDLE';lg('Reset');ui()};ui();
+// BOM
+const P=['ESP32 board','DS3231 module','Servo or geared motor','Motor driver (if required)','Position sensor or limit switch','IR sensor','Display','Buzzer','LEDs','Push button','Power supply','Carousel, gate and tray material'];
+P.forEach((p,i)=>{const r=$('bom').insertRow();r.innerHTML='<td>'+p+'</td><td>1</td><td><input type="number" min="0" aria-label="Price of '+p+'" placeholder="PKR" style="width:110px;background:var(--bg);border:1px solid var(--line);padding:4px"></td>'});
+$('bom').addEventListener('input',()=>{const v=[...$('bom').querySelectorAll('input')].map(i=>+i.value||0),t=v.reduce((a,b)=>a+b,0);$('tot').textContent=t;$('bar').innerHTML=v.map((x,i)=>x?'<div title="'+P[i]+'" style="width:'+x/t*100+'%;background:hsl('+i*30+',55%,50%)"></div>':'').join('')});
+</script>
+</body>
+</html>

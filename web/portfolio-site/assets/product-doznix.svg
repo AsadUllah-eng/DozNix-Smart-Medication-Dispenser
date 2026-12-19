@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-labelledby="t d">
+<title id="t">DozNix six-compartment dispenser concept</title><desc id="d">Illustrated tabletop medication dispenser with a six-section circular carousel, display and collection tray.</desc>
+<defs><filter id="s" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<ellipse cx="330" cy="465" rx="220" ry="28" fill="#2b2218" opacity=".18" filter="url(#s)"/>
+<path d="M116 180Q118 140 164 130L463 130Q516 140 520 182L508 404Q506 437 474 447L166 447Q126 438 124 402Z" fill="#f8f1df" stroke="#2b2218" stroke-width="8"/>
+<path d="M124 195L510 195L505 398Q502 426 470 433L166 433Q132 425 130 398Z" fill="#e4dbb9" stroke="#2b2218" stroke-width="5"/>
+<path d="M164 129Q167 91 207 84L421 84Q464 91 466 129Z" fill="#3f6b45" stroke="#2b2218" stroke-width="8"/>
+<path d="M174 128Q184 107 214 105H416Q445 107 456 128" fill="none" stroke="#7c9a5b" stroke-width="5"/>
+<ellipse cx="316" cy="205" rx="165" ry="66" fill="#d29a2a" stroke="#2b2218" stroke-width="7"/>
+<ellipse cx="316" cy="198" rx="145" ry="54" fill="#f3ead2" stroke="#2b2218" stroke-width="5"/>
+<g fill="#7c9a5b" stroke="#2b2218" stroke-width="4">
+<path d="M316 198L316 146Q359 145 385 172Z"/><path d="M316 198L385 172Q409 200 385 225Z"/>
+<path d="M316 198L385 225Q359 252 316 250Z"/><path d="M316 198L316 250Q273 252 247 225Z"/>
+<path d="M316 198L247 225Q223 200 247 172Z"/><path d="M316 198L247 172Q273 145 316 146Z"/>
+</g>
+<circle cx="316" cy="198" r="18" fill="#b5472f" stroke="#2b2218" stroke-width="5"/>
+<rect x="387" y="277" width="77" height="48" rx="6" fill="#2b2218" stroke="#2b2218" stroke-width="4"/>
+<rect x="395" y="284" width="61" height="32" rx="3" fill="#a9c28a"/><path d="M402 300h25m-25 7h38" stroke="#2f5232" stroke-width="3"/>
+<path d="M167 340h204v55H167z" fill="#f8f1df" stroke="#2b2218" stroke-width="5"/>
+<path d="M179 352h180v31H179z" fill="#eadfc4" stroke="#c9b98f" stroke-width="3"/>
+<circle cx="204" cy="367" r="5" fill="#b5472f"/><circle cx="224" cy="367" r="5" fill="#d29a2a"/><circle cx="244" cy="367" r="5" fill="#3f6b45"/>
+<path d="M150 447h335l-25 25H174Z" fill="#3f6b45" stroke="#2b2218" stroke-width="7"/>
+<path d="M205 473h225" stroke="#2b2218" stroke-width="7" stroke-linecap="round"/>
+<text x="320" y="42" text-anchor="middle" fill="#2b2218" font-family="Courier New,monospace" font-size="15" font-weight="bold" letter-spacing="4">SIX-SECTION ROTARY SYSTEM</text>
+</svg>

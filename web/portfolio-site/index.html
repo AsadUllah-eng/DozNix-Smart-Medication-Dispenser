@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3f6b45">
+<title>DozNix | Smart six-compartment medication dispenser</title>
+<meta name="description" content="DozNix is a six-compartment smart medication dispenser with reminders, a controlled dispensing gate, tray sensing and its own Wi-Fi dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DozNix | Smart medication dispenser">
+<meta property="og:description" content="Six compartments. Timed reminders. Controlled dispensing. A local Wi-Fi dashboard.">
+<meta property="og:image" content="assets/og-image.svg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"DozNix Home Unit","description":"Six-compartment smart medication dispenser prototype with reminders, controlled gate dispensing, tray sensing and a local Wi-Fi dashboard.","image":"assets/product-doznix.svg","brand":{"@type":"Brand","name":"DozNix"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true">
+<symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9v7l5 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-six" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="16" cy="7.5" r="2.4"/><circle cx="23.4" cy="11.8" r="2.4"/><circle cx="23.4" cy="20.2" r="2.4"/><circle cx="16" cy="24.5" r="2.4"/><circle cx="8.6" cy="20.2" r="2.4"/><circle cx="8.6" cy="11.8" r="2.4"/></g></symbol>
+<symbol id="i-gate" viewBox="0 0 32 32"><path d="M6 6h20v6H6zM9 12v14M23 12v14M9 26h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 17l4 4m0-4l-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-sensor" viewBox="0 0 32 32"><path d="M6 12a12 12 0 0 1 20 0M9.5 15.5a7 7 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="19" width="10" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 32 32"><path d="M4 12a17 17 0 0 1 24 0M8 16.5a11 11 0 0 1 16 0M12 21a5 5 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="25.5" r="2.2" fill="currentColor"/></symbol>
+<symbol id="i-stop" viewBox="0 0 32 32"><path d="M11 4h10l7 7v10l-7 7H11l-7-7V11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="currentColor"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 32 32"><path d="M26 5C13 5 6 10 6 19c0 5 4 8 8 8 9 0 13-10 12-22Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 28c5-8 10-12 17-17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topbar">
+<a class="brand" href="#home" aria-label="DozNix home"><img src="assets/logo.svg" alt="DozNix"></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Main navigation">
+<a href="#story">Our idea</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#hardware">Inside</a><a href="#dashboard">Dashboard</a><a href="#engineering">Engineering</a><a href="#model">Model</a><a href="#project-data">Data</a><a href="#order">Payment</a><a href="#faq">FAQ</a><a class="btn btn-primary nav-cta" href="#order">Get in touch</a>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero section" id="home">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">A little more certainty, every day</p>
+<h1>Medication,<br><em>made mindful.</em></h1>
+<p class="lead">Meet DozNix — a six-compartment smart medication dispenser concept designed to make daily routines easier to manage.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#features">Explore DozNix</a><a class="btn btn-alt" href="#how">See how it works</a></div>
+<div class="hero-stamp"><span class="stamp-mark">06</span><span><b>Six compartments</b><small>One thoughtful routine</small></span></div>
+</div>
+<div class="hero-art">
+<div class="sun-disc"></div>
+<img class="product-art" src="assets/product-doznix.svg" alt="Illustration of the DozNix six-compartment medication dispenser">
+<div class="art-note note-one"><svg class="ic"><use href="#i-clock"/></svg><span>Timed reminders</span></div>
+<div class="art-note note-two"><svg class="ic"><use href="#i-six"/></svg><span>Six sections</span></div>
+<p class="art-caption">DESIGNED WITH CARE · BUILT TO EXPLORE</p>
+</div>
+</div>
+<div class="wrap hero-bottom"><span>DESIGNED IN PAKISTAN</span><span>HARDWARE × SOFTWARE × HUMAN-CENTRED DESIGN</span><span>DOZNIX / HOME UNIT</span></div>
+</section>
+
+<section class="ticker" aria-label="Product highlights"><div>Six compartments <b>✳</b> Timed reminders <b>✳</b> Controlled release <b>✳</b> Local Wi-Fi dashboard <b>✳</b> Six compartments <b>✳</b> Timed reminders <b>✳</b></div></section>
+
+<section class="section" id="story"><div class="wrap story-grid">
+<div><p class="eyebrow">01 / The idea</p><h2>A routine should feel <em>simple.</em></h2></div>
+<div class="story-text"><p class="lead">Remembering medication can become one more thing to keep track of. DozNix explores a practical way to organise doses, provide reminders and make a scheduled release easier to verify.</p><p>It brings together embedded electronics, a physical dispensing mechanism and a browser-based control interface. The goal is not to replace medical advice or a person's judgement — it is to support a more organised routine.</p><div class="pullquote">“Small moments of organisation can make everyday routines feel more manageable.”</div></div>
+</div></section>
+
+<section class="section features-section" id="features"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">02 / What it brings together</p><h2>Thoughtful by <em>design.</em></h2></div><p class="section-intro">A physical device and a local dashboard, designed as one connected experience.</p></div>
+<div class="feature-grid">
+<article class="feature-card"><svg class="ic big"><use href="#i-six"/></svg><span class="card-index">01</span><h3>Six compartments</h3><p>A six-section carousel keeps different doses organised and ready for the scheduled routine.</p></article>
+<article class="feature-card"><svg class="ic big"><use href="#i-clock"/></svg><span class="card-index">02</span><h3>Scheduled reminders</h3><p>A real-time clock provides the time reference for reminders and scheduled actions.</p></article>
+<article class="feature-card"><svg class="ic big"><use href="#i-gate"/></svg><span class="card-index">03</span><h3>Controlled gate</h3><p>A servo-operated flap is used to control access to the selected dose during a dispensing cycle.</p></article>
+<article class="feature-card"><svg class="ic big"><use href="#i-sensor"/></svg><span class="card-index">04</span><h3>Tray awareness</h3><p>A sensor checks the collection area, adding a physical feedback point to the dispensing experience.</p></article>
+<article class="feature-card"><svg class="ic big"><use href="#i-wifi"/></svg><span class="card-index">05</span><h3>Local Wi-Fi control</h3><p>Open the device dashboard from a connected browser to inspect status and run demonstration controls.</p></article>
+<article class="feature-card"><svg class="ic big"><use href="#i-stop"/></svg><span class="card-index">06</span><h3>Human confirmation</h3><p>The prototype uses a human confirmation step where a dedicated gate-position sensor is not fitted.</p></article>
+</div>
+</div></section>
+
+<section class="section how-section" id="how"><div class="wrap">
+<p class="eyebrow">03 / The experience</p><h2>From schedule to <em>collection.</em></h2>
+<div class="steps">
+<div class="step"><span>01</span><div><h3>Set the routine</h3><p>Configure the time and medication schedule through the device interface.</p></div></div>
+<div class="step"><span>02</span><div><h3>Wait for the reminder</h3><p>The real-time clock provides the schedule reference for the next reminder.</p></div></div>
+<div class="step"><span>03</span><div><h3>Position and release</h3><p>The carousel is positioned and the servo-operated gate is used for the release sequence.</p></div></div>
+<div class="step"><span>04</span><div><h3>Check the collection tray</h3><p>The tray sensor provides feedback about the collection area. The user remains responsible for confirming the correct dose.</p></div></div>
+</div>
+<div class="notice"><svg class="ic"><use href="#i-leaf"/></svg><p><b>Important:</b> DozNix is a developing prototype and demonstration project, not a certified medical device. It does not identify pills, verify dosage, guarantee ingestion or replace prescribed instructions. Always check medication and dosage with a qualified healthcare professional.</p></div>
+</div></section>
+
+<section class="section hardware-section" id="hardware"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">04 / Under the cover</p><h2>Meet the <em>hardware.</em></h2></div><p class="section-intro">Select a component to see the role it plays in the prototype.</p></div>
+<div class="hardware-layout">
+<div class="parts-list" role="tablist" aria-label="Hardware components">
+<button class="part-tab on" role="tab" aria-selected="true" data-part="esp">01 · ESP32-S3 controller</button>
+<button class="part-tab" role="tab" aria-selected="false" data-part="rtc">02 · Real-time clock</button>
+<button class="part-tab" role="tab" aria-selected="false" data-part="motor">03 · Carousel motor</button>
+<button class="part-tab" role="tab" aria-selected="false" data-part="gate">04 · Gate servo</button>
+<button class="part-tab" role="tab" aria-selected="false" data-part="sensor">05 · Tray sensor</button>
+<button class="part-tab" role="tab" aria-selected="false" data-part="display">06 · OLED interface</button>
+<button class="part-tab" role="tab" aria-selected="false" data-part="driver">07 · Motor driver</button>
+</div>
+<div class="part-detail" id="partDetail" role="tabpanel" aria-live="polite">
+<p class="eyebrow">CONTROL / COMPUTE</p><h3 id="partTitle">ESP32-S3 controller</h3><p id="partDescription">The brain of DozNix. It coordinates the schedule, drives the motor and servo, reads the tray sensor, runs the OLED and serves the local Control Center website.</p>
+<div class="part-meta"><span id="partRole">Central control</span><span id="partNote">Runs the prototype logic</span></div>
+<div class="chip-row"><span>EMBEDDED</span><span>ESP32-S3</span><span>PROTOTYPE</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="section dashboard-section" id="dashboard"><div class="wrap dashboard-grid">
+<div><p class="eyebrow">05 / A connected companion</p><h2>Your control room, <em>in a browser.</em></h2><p class="lead">DozNix includes a locally hosted dashboard concept so the device can be inspected and demonstrated without relying on a separate cloud account.</p><ul class="tick-list"><li>View device and sensor status</li><li>Inspect schedule information</li><li>Run controlled demonstration actions</li><li>Keep the interface accessible from a connected device</li></ul><p class="small-note">Dashboard functions depend on the firmware version currently installed on the prototype.</p></div>
+<div class="dashboard-mock">
+<div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><b>DOZNIX / CONTROL CENTER</b><span class="mock-live">● LOCAL</span></div>
+<div class="mock-body"><div class="mock-greeting"><small>DEVICE OVERVIEW</small><h3>Good day.</h3><p>Your routine at a glance.</p></div>
+<div class="mock-stats"><div><small>COMPARTMENTS</small><b>06</b><span>Carousel layout</span></div><div><small>CONNECTION</small><b>Wi-Fi</b><span>Local interface</span></div></div>
+<div class="mock-schedule"><div><span class="mock-pill">SCHEDULE</span><b>Medication routine</b></div><div class="mock-line"><span>Next reminder</span><strong>Configured time</strong></div><div class="mock-line"><span>Collection tray</span><strong>Sensor feedback</strong></div></div>
+<div class="mock-footer">DEMO PREVIEW · NOT A LIVE DEVICE CONNECTION</div></div>
+</div>
+</div></section>
+
+<section class="section portfolio-section" id="portfolio"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">06 / Project journal</p><h2>Built in <em>stages.</em></h2></div><p class="section-intro">The project is developed through practical bring-up and integration, validating each subsystem before combining the full experience.</p></div>
+<div class="journal-grid">
+<article><span class="journal-no">A — INTERFACE</span><h3>Display & controls</h3><p>OLED interface and physical buttons form the local interaction layer.</p></article>
+<article><span class="journal-no">B — MOTION</span><h3>Mechanical movement</h3><p>Stepper-driven carousel positioning and a servo-operated release flap.</p></article>
+<article><span class="journal-no">C — FEEDBACK</span><h3>Collection sensing</h3><p>Sensor feedback adds awareness of the medicine collection tray.</p></article>
+<article><span class="journal-no">D — CONNECTIVITY</span><h3>Browser dashboard</h3><p>A local Wi-Fi control interface brings device information into a browser.</p></article>
+</div>
+</div></section>
+
+
+<section class="section engineering-section" id="engineering"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">07 / Technical documentation</p><h2>Explore the <em>engineering.</em></h2></div><p class="section-intro">Open the interactive engineering design artifact, including architecture diagrams, system flows, a conceptual 3D carousel and a software-only dose-cycle simulation.</p></div>
+<div class="engineering-card">
+<div class="engineering-copy"><span class="journal-no">DOZNIX / ENGINEERING DESIGN DOCUMENT</span><h3>System design & virtual prototype</h3><p>The technical artifact is included as a separate page so its diagrams, controls and 3D viewer remain fully interactive.</p><p class="small-note"><b>Documentation note:</b> This is a conceptual engineering document, not a verified description of every currently assembled component. Some entries (including the RTC type, compartment count and position-sensor architecture) may differ from the present physical prototype. Confirm the actual hardware configuration before treating any specification as final.</p><a class="btn btn-primary" href="engineering-design.html" target="_blank" rel="noopener">Open engineering artifact ↗</a></div>
+<div class="engineering-preview"><iframe src="engineering-design.html" title="DozNix engineering design document preview" loading="lazy"></iframe></div>
+</div>
+</div></section>
+
+<section class="section order-section" id="order"><div class="wrap order-grid">
+<div><p class="eyebrow">07 / Contact & enquiries</p><h2>Let's talk <em>DozNix.</em></h2><p class="lead">Interested in the project, a demonstration or a collaboration? Get in touch.</p><p class="price-label">Indicative project price</p><div class="price">PKR 5,000<span>/ unit</span></div><p class="small-note">Price and availability are subject to confirmation. This is a prototype-stage project; do not rely on it for medication management.</p></div>
+<div class="contact-card"><h3>Start a conversation</h3><p>For project enquiries, demonstrations and further information.</p><a class="btn btn-primary full" id="waChat" href="https://wa.me/923090787693" target="_blank" rel="noopener">Message on WhatsApp ↗</a><a class="btn btn-alt full" id="mailUs" href="mailto:asad.mechtro@gmail.com">Send an email</a><div class="contact-detail"><small>PROJECT CONTACT</small><b>DozNix / Asad Ullah</b><span id="contactEmail">asad.mechtro@gmail.com</span></div><div class="contact-detail"><small>PAYMENT</small><b>Discuss payment details directly</b><span>JazzCash details shared after confirmation</span></div></div>
+</div></section>
+
+<section class="section faq-section" id="faq"><div class="wrap narrow"><p class="eyebrow">08 / Good to know</p><h2>Questions, <em>answered.</em></h2>
+<details><summary>Is DozNix a certified medical device?</summary><p>No. It is a developing prototype and student project. It has not been presented as a certified medical device or clinically validated system.</p></details>
+<details><summary>Does it confirm that a person has taken their medicine?</summary><p>No. Tray sensing can provide feedback about the collection area, but it cannot confirm that medication was swallowed or that the correct medicine was taken.</p></details>
+<details><summary>Does it need a mobile app or cloud account?</summary><p>The intended dashboard is browser-based and locally hosted by the device. Exact connectivity depends on the firmware build.</p></details>
+<details><summary>Can I change the schedule?</summary><p>Schedule configuration depends on the current firmware and dashboard implementation. Contact us to confirm which controls are available in a particular build.</p></details>
+<details><summary>Can I order one now?</summary><p>Contact us first to confirm prototype status, availability, included features and price.</p></details>
+</div></section>
+</main>
+
+
+<section class="section model-section" id="model"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">05 / Interactive product view</p><h2>Explore the <em>mechanism.</em></h2></div><p class="section-intro">A simplified browser-based concept model showing the six-compartment carousel. This is an explanatory visual, not manufacturing CAD.</p></div>
+<div class="model-layout"><div class="model-stage"><div class="model-device" id="modelDevice"><div class="model-top"><div class="model-hub"></div><span class="slot s1">01</span><span class="slot s2">02</span><span class="slot s3">03</span><span class="slot s4">04</span><span class="slot s5">05</span><span class="slot s6">06</span></div><div class="model-base"></div><div class="model-front">DOZNIX<small>COLLECTION TRAY</small></div></div><div class="model-controls"><button class="btn btn-primary" id="rotateModel" type="button">Rotate carousel</button><button class="btn btn-alt" id="resetModel" type="button">Reset view</button></div></div>
+<div class="model-notes"><div class="spec"><b>Carousel</b><span>Six compartments at 60° intervals</span></div><div class="spec"><b>Outer radius</b><span>6 cm</span></div><div class="spec"><b>Inner radius</b><span>2 cm</span></div><div class="spec"><b>Base radius</b><span>9 cm</span></div><div class="notice"><p><b>Model status:</b> Conceptual illustration. Use verified CAD for fabrication.</p></div></div></div></div></section>
+<section class="section data-section" id="project-data"><div class="wrap"><div class="section-head"><div><p class="eyebrow">06 / Project data</p><h2>Prototype <em>snapshot.</em></h2></div><p class="section-intro">Example information below is demonstration content, not live telemetry.</p></div>
+<div class="data-grid"><article class="data-card"><small>CONTROLLER</small><strong>ESP32-S3</strong><span>Prototype controller</span></article><article class="data-card"><small>STORAGE</small><strong>6</strong><span>Carousel compartments</span></article><article class="data-card"><small>INDEX PITCH</small><strong>60°</strong><span>Nominal per compartment</span></article><article class="data-card"><small>TRAY SENSOR</small><strong>HC-SR04</strong><span>Distance indication</span></article></div>
+<div class="data-panel"><b>Demonstration event log</b><span class="demo-tag">SIMULATED / NOT LIVE</span><table class="event-table"><tr><th>Event</th><th>Example status</th><th>Data type</th></tr><tr><td>Device state</td><td>Prototype / not connected</td><td>Demo</td></tr><tr><td>Carousel command</td><td>One 60° index requested</td><td>Illustrative</td></tr><tr><td>Tray observation</td><td>Object presence example</td><td>Illustrative</td></tr></table><p class="data-footnote">This static page is not connected to live ESP32 telemetry or a deployed database.</p></div></div></section>
+<section class="section order-section" id="order"><div class="wrap order-layout"><div><p class="eyebrow">07 / Enquiry and payment process</p><h2>Interested in <em>DozNix?</em></h2><p class="section-intro">DozNix is an academic prototype. This demonstrates an enquiry and payment journey; it does not accept orders or process payments.</p><div class="order-steps"><span>01 · Enquiry</span><span>02 · Availability confirmation</span><span>03 · Invoice / payment instructions</span><span>04 · Manual confirmation</span></div><div class="notice"><p><b>Payment safety:</b> No card numbers, wallet PINs or banking credentials are requested. A real payment gateway and verified merchant account are required before accepting payments.</p></div></div>
+<form class="order-form" id="orderForm"><h3>Request product information</h3><label>Your name<input name="name" required placeholder="Full name"></label><label>Email or phone<input name="contact" required placeholder="Email or phone"></label><label>Enquiry type<select name="type"><option>Product information</option><option>Academic collaboration</option><option>Future purchase interest</option></select></label><label>Payment preference (planning only)<select name="payment"><option>Cash on delivery (future option)</option><option>Bank transfer (manual verification)</option><option>Mobile wallet (manual verification)</option></select></label><button class="btn btn-primary" type="submit">Continue enquiry</button><p id="orderMessage" class="form-message" aria-live="polite">Demo only — opens an email draft; no payment is taken.</p></form></div></section>
+<footer class="footer"><div class="wrap footer-top"><a href="#home"><img src="assets/logo.svg" alt="DozNix"></a><p>Thoughtful technology for everyday routines.</p><a href="#home" class="back-top">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> DOZNIX PROJECT</span><span>DESIGNED & DEVELOPED IN PAKISTAN</span><span>BUILT WITH CURIOSITY.</span></div></footer>
+<script src="script.js"></script>
+<script>
+(()=>{let a=0,d=document.getElementById('modelDevice');document.getElementById('rotateModel')?.addEventListener('click',()=>{a=(a+60)%360;d.style.setProperty('--turn',a+'deg')});document.getElementById('resetModel')?.addEventListener('click',()=>{a=0;d.style.setProperty('--turn','0deg')});document.getElementById('orderForm')?.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);let b=encodeURIComponent('Name: '+f.get('name')+'\nContact: '+f.get('contact')+'\nEnquiry: '+f.get('type')+'\nPayment preference: '+f.get('payment')+'\n\nEnquiry only; no payment made.');document.getElementById('orderMessage').textContent='Opening your email app. No payment was processed.';location.href='mailto:asad.mechtro@gmail.com?subject=DozNix%20project%20enquiry&body='+b})})();
+</script></body>
+</html>

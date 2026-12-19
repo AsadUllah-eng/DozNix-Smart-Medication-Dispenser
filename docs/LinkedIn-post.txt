@@ -1,0 +1,17 @@
+Proud to share DozNix — our Smart Medication Dispenser academic project.
+
+DozNix explores how mechatronics and embedded systems can support a more organized medication routine. Our prototype brings together:
+• A six-compartment rotating carousel
+• ESP32-S3 based control
+• OLED and physical-button interface
+• Stepper-driven indexing and a servo-operated hinged flap
+• RTC interface and tray-distance sensing
+• A local Wi-Fi dashboard for status and demonstration controls
+
+My contribution focused on hardware integration, GPIO connections, firmware and the dashboard. The project was developed collaboratively with Iqra (mechanical design) and Warda (documentation).
+
+This is an educational prototype, not a certified medical device. Sensor feedback does not identify medicine or prove ingestion, and further calibration and integrated testing remain necessary.
+
+Project website: https://doznix.netlify.app
+
+#Mechatronics #EmbeddedSystems #ESP32 #IoT #Robotics #EngineeringProject #AirUniversity

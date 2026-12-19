@@ -1,0 +1,74 @@
+DozNix – Full Dashboard + Demo Control Center
+Date: 15 December 2026
+Controller: ESP32-S3
+
+PACKAGE FILES
+- DozNix.ino : ESP32-S3 firmware
+- page.h     : full local dashboard, with all original sections retained and a new Demo Controls section
+
+INSTALLATION
+1. Create a folder named DozNix.
+2. Put DozNix.ino and page.h together in that folder.
+3. Open DozNix.ino in Arduino IDE.
+4. Install the libraries already used by the project:
+   - Adafruit GFX
+   - Adafruit SSD1306
+   - Rtc by Makuna
+   - ESP32Servo
+   - ESP32 Arduino core (WiFi, WebServer, Preferences are included)
+5. Select the correct ESP32-S3 board and upload.
+6. Join the DozNix Wi-Fi access point (password shown on the OLED) and open:
+   http://192.168.4.1/
+
+WEBSITE SECTIONS – ALL RETAINED
+- Overview: live status, medication compartments, tray status, due reminders.
+- Medication plan: edit all six medication names and daily reminder times.
+- Tray sensor: live HC-SR04 values, graph, calibration wizard and threshold adjustment.
+- Device settings: carousel alignment, motor test, steps/revolution, direction, gate timing, RTC sync, Wi-Fi password and theme.
+- Demo controls (NEW): select a compartment and run the real dispense cycle; manually test the gate servo; align/jog/test the carousel; save estimated compartment position; calibrate and monitor the sensor; adjust threshold and mechanism timing; reverse motor direction; sync the clock; jump to the schedule/settings pages.
+
+DEMO GATE SAFETY
+The gate controls are direct servo test commands, but the carousel interlock remains active.
+1. In Demo Controls, press “Close gate (90°)”.
+2. Wait for the return band/spring, then visually inspect that the hinged flap is fully flat.
+3. Press “Confirm flap is physically flat”.
+4. Once the interface reports that the flap is confirmed closed, “Open gate (0°)” becomes available.
+5. To finish, press “Close gate (90°)” again, inspect the flap and confirm it physically closed.
+
+The servo only pulls the thread open and releases it to let the spring/band return the flap. The firmware has no gate-position sensor. A software command or timer cannot prove that the flap physically closed. Do not rotate the carousel while the gate is open or closure is uncertain. STOP is always available at the bottom of the website.
+
+DEMO CAROUSEL
+- Press “Enter alignment mode” before using the jog or save-position controls.
+- Use 8-step nudges or 64-step movement to align visually.
+- Save the compartment number currently above the fixed dispensing opening.
+- Stepper position is open-loop and estimated. After a jam, power interruption during movement, or manual movement, realign.
+- “Test one compartment” performs the existing motor test and still requires a known position and a physically confirmed closed gate.
+
+FULL DISPENSE DEMO
+The full cycle uses the existing firmware workflow and its safety checks. Before demonstrating:
+- Set the carousel position correctly.
+- Calibrate the empty collection tray.
+- Confirm the sensor is not reporting a full tray or repeated echo errors.
+- Confirm the gate is physically flat and closed.
+- Use an inert demo object/tablet if demonstrating dispensing; do not use actual medication as a prop for an unvalidated prototype.
+
+ULTRASONIC SENSOR LIMITATION
+The HC-SR04 measures distance, not medicine identity. The tablet must produce a repeatable closer echo than the empty tray. Its beam may continue seeing the tray floor or nearby wall around a small tablet. Calibrate the empty tray, then measure the smallest tablet at its actual landing position. If the distance does not change reliably, do not claim reliable medicine detection.
+
+GPIO / HARDWARE
+The firmware retains the existing pin map:
+- OLED SDA GPIO4, SCL GPIO5
+- Buttons SELECT GPIO17, CONFIRM GPIO18, BACK GPIO8
+- Servo signal GPIO11
+- ULN2003 IN1..IN4 GPIO6, GPIO7, GPIO15, GPIO16
+- DS1302 CLK GPIO2, DAT GPIO9, RST GPIO10
+- HC-SR04 TRIG GPIO12, ECHO GPIO13 through a 1k/2k voltage divider
+- Servo and stepper use a suitable external regulated 5V supply with common ground.
+- HC-SR04 uses 5V; OLED uses 3.3V.
+
+VERIFICATION LIMITS
+- Embedded website JavaScript passed Node syntax checking.
+- HTML structure, section IDs and JavaScript element references were checked for missing/duplicate IDs.
+- The firmware changes were reviewed for API/state-machine consistency, but were not compiled against the exact ESP32 Arduino core and libraries installed on the user's computer and were not physically tested on the dispenser.
+- Test the gate close/confirm/open/close sequence with the carousel stationary before using the demo controls in front of an audience.
+- Medicine detected/removed does not prove swallowing. This is a student prototype, not a certified medical device.

@@ -1,0 +1,1 @@
+The portfolio page includes an illustrative CSS carousel, labelled demo data and an email enquiry flow. It is not live telemetry and does not process payments. Production checkout requires a verified merchant account and server-side payment gateway integration.
